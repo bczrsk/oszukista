@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg: #0f0f13;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: var(--bg);
+}
+body {
+  @apply font-sans text-[17px] text-neutral-100;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+  /* ostre krawędzie czcionek pikselowych */
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  font-synthesis: none;
+}
+button {
+  touch-action: manipulation;
+}
+::selection {
+  background: #f472b6;
+  color: #000;
+}
+
+@layer components {
+  /* karta: płaska powierzchnia, twarda ramka */
+  .glass {
+    @apply rounded-md border-2 border-line bg-ink-900;
+  }
+  .glass-strong {
+    @apply rounded-md border-2 border-line bg-ink-800 shadow-px;
+  }
+  .text-gradient {
+    @apply text-accent;
+  }
+  .label {
+    @apply font-pixel text-[11px] uppercase tracking-wider text-neutral-500;
+  }
+  .input {
+    @apply w-full rounded-md border-2 border-line bg-ink-950 px-4 py-3 text-lg text-white outline-none transition-colors placeholder:text-neutral-600 focus:border-accent;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded border-2 border-line bg-ink-900 px-2.5 py-0.5 text-sm text-neutral-300;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* gradientowa nazwa gry (fiolet → róż → błękit), powoli przepływająca */
+@keyframes logo-flow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+.logo-gradient {
+  background-image: linear-gradient(90deg, #e879f9, #f472b6, #67e8f9, #e879f9);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: logo-flow 6s linear infinite;
+}
+/* ten sam gradient jako wypełnienie (przyciski) */
+.bg-brand {
+  background-image: linear-gradient(90deg, #e879f9, #f472b6, #67e8f9, #e879f9);
+  background-size: 200% 100%;
+  animation: logo-flow 6s linear infinite;
+}
+
+/* ten sam gradient jako ramka (karty graczy); --fill = kolor wnętrza karty */
+@keyframes border-flow {
+  0% { background-position: 0 0, 0% 50%; }
+  100% { background-position: 0 0, 200% 50%; }
+}
+.border-brand {
+  border-color: transparent !important;
+  background:
+    linear-gradient(var(--fill, #1a1a21), var(--fill, #1a1a21)) padding-box,
+    linear-gradient(90deg, #e879f9, #f472b6, #67e8f9, #e879f9) border-box;
+  background-size: auto, 200% 100%;
+  animation: border-flow 6s linear infinite;
+}
+.border-brand.fill-900 {
+  --fill: #141419;
+}
+/* sama gradientowa obwódka z przezroczystym środkiem (podświetlenie wokół awatara) */
+.ring-brand {
+  padding: 2px;
+  background: linear-gradient(90deg, #e879f9, #f472b6, #67e8f9, #e879f9);
+  background-size: 200% 100%;
+  animation: logo-flow 6s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* twardy pikselowy cień pod gradientowym tekstem */
+.logo-shadow {
+  filter: drop-shadow(4px 4px 0 #000);
+}
+
+/* gradientowy połysk: ukośny refleks przesuwa się co kilka sekund, szybciej po najechaniu */
+@keyframes shine {
+  0% { transform: translateX(0) skewX(-20deg); }
+  35%, 100% { transform: translateX(400%) skewX(-20deg); }
+}
+.shine {
+  animation: shine 3.2s ease-in-out infinite;
+}
+button:hover .shine {
+  animation-duration: 1.4s;
+}
+
+/* pikselowy suwak */
+input[type='range'] {
+  accent-color: #f472b6;
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
